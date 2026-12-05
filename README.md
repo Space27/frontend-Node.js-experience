@@ -86,8 +86,8 @@ Fullstack-приложение «Биржа акций» с имитацией �
 
 ```mermaid
 flowchart LR
-    React["Admin Panel · React + MUI (:3000)"] <-->|REST & Socket . IO| Nest["Backend · NestJS (:3030)"]
-    Vue["Broker Client · Vue + Vuetify (:5173)"] <-->|REST & Socket . IO| Nest
+    React["Admin Panel · React + MUI (:3000)"] <-->|REST & Socket.IO| Nest["Backend · NestJS (:3030)"]
+    Vue["Broker Client · Vue + Vuetify (:5173)"] <-->|REST & Socket.IO| Nest
 ```
 
 ### Модули
@@ -137,7 +137,7 @@ Fullstack-приложение «Социальная сеть» с HTTPS-сер
 
 ```mermaid
 flowchart LR
-    Angular["User Client · Angular + Material (:4200)"] <-->|HTTPS & Socket . IO| Express["Server & Admin · Express + Pug (:443)"]
+    Angular["User Client · Angular + Material (:4200)"] <-->|HTTPS & Socket.IO| Express["Server & Admin · Express + Pug (:443)"]
 ```
 
 ### Модули
