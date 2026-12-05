@@ -18,7 +18,7 @@ module.exports = {
             {
                 test: /\.pug$/,
                 exclude: /node_modules/,
-                loader: 'pug-loader',
+                loader: '@webdiscus/pug-loader',
                 options: {
                     pretty: true
                 }
