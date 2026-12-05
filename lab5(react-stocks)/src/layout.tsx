@@ -9,7 +9,7 @@ function Layout() {
         <>
             <header className="header">
                 <Link to="/" className="logo">
-                    <img className="logo__image" src={process.env.PUBLIC_URL + '/img/logo.png'} alt="logo"/>
+                    <img className="logo__image" src="/img/logo.png" alt="logo"/>
                     <h1 className="logo__title">ЛОНГ/ШОРТ</h1>
                 </Link>
 

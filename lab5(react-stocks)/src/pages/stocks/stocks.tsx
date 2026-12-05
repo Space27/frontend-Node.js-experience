@@ -151,7 +151,7 @@ function Stocks() {
 
             <Dialog open={openTable} onClose={handleCloseTable}>
                 <DialogTitle>Исторические данные для {stock.symbol}</DialogTitle>
-                <DialogContent sx={{maxHeight: '600px', width: '400px', overflowY: 'scrollable'}}>
+                <DialogContent sx={{maxHeight: '600px', width: '400px', overflowY: 'auto'}}>
                     <TableContainer component={Paper} sx={{m: '0 auto'}}>
                         <Table sx={{width: '100%'}}>
                             <TableHead>
