@@ -2,9 +2,16 @@
 name: Deploy static content to Pages
 
 on:
-  # Runs on pushes targeting the default branch
+  # Runs on pushes targeting the default branch when static game files change
   push:
-    branches: ["main"]
+    branches: [ "main" ]
+    paths:
+      - "cw(js-game)/**"
+      - "lab1(js-tetris)/**"
+      - "screenshots/cw.png"
+      - "screenshots/lab1.png"
+      - ".github/pages/**"
+      - ".github/workflows/static.yml"
 
   # Allows you to run this workflow manually from the Actions tab
   workflow_dispatch:
@@ -30,14 +37,21 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
       - name: Setup Pages
-        uses: actions/configure-pages@v5
+        uses: actions/configure-pages@v6
+      - name: Prepare Pages site
+        run: |
+          mkdir -p _site/dungeon _site/tetris _site/screenshots
+          cp .github/pages/index.html _site/index.html
+          cp screenshots/cw.png screenshots/lab1.png _site/screenshots/
+          cp -r "cw(js-game)/." _site/dungeon/
+          cp -r "lab1(js-tetris)/." _site/tetris/
+          cp _site/tetris/login.html _site/tetris/index.html
       - name: Upload artifact
-        uses: actions/upload-pages-artifact@v3
+        uses: actions/upload-pages-artifact@v5
         with:
-          # Upload entire repository
-          path: './cw(js-game)'
+          path: './_site'
       - name: Deploy to GitHub Pages
         id: deployment
-        uses: actions/deploy-pages@v4
+        uses: actions/deploy-pages@v5

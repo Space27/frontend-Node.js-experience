@@ -1,0 +1,66 @@
+name: CI
+
+on:
+  push:
+    branches: [ "main" ]
+  pull_request:
+    branches: [ "main" ]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  verify:
+    name: ${{ matrix.name }}
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - name: Lab 2 (Express Library)
+            dir: lab2(express-js-library)
+            verify: node -e "require('./app')"
+          - name: Lab 3-4 (Express Social Network)
+            dir: lab34(express-bootstrap-social-network)
+            verify: npm test && node -e "require('./app')"
+          - name: Lab 4 (Angular Social Network)
+            dir: lab4(angular-social-network)
+            verify: npm run build
+          - name: Lab 5 (React Stocks)
+            dir: lab5(react-stocks)
+            verify: npm run typecheck && npm run build
+          - name: Lab 5-6 (NestJS Stocks)
+            dir: lab56(nest-js-stocks)
+            verify: npm run build
+          - name: Lab 6 (Vue Stocks)
+            dir: lab6(vue-stocks)
+            verify: npm run build
+
+    defaults:
+      run:
+        working-directory: ${{ matrix.dir }}
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Install dependencies
+        run: |
+          if [ -f package-lock.json ]; then
+            npm ci --no-audit --no-fund
+          else
+            npm install --no-audit --no-fund
+          fi
+
+      - name: Verify project
+        run: ${{ matrix.verify }}
