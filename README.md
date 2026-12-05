@@ -1,148 +1,205 @@
-# frontend-Node.js-experience
+# Web & Node.js Projects
 
-## Лабораторные работы по курсу Web-технологии
+[![CI](https://github.com/Space27/frontend-Node.js-experience/actions/workflows/ci.yml/badge.svg)](https://github.com/Space27/frontend-Node.js-experience/actions/workflows/ci.yml)
+[![Live Demo](https://img.shields.io/badge/Live_Demo-GitHub_Pages-2ea44f?logo=githubpages)](https://space27.github.io/frontend-Node.js-experience/)
+[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 
-### [CourseWork](cw(js-game))
+Коллекция веб-приложений и браузерных игр на **Vanilla JS**, **Express**, **Angular**, **React**, **Vue** и **NestJS** -
+от 2D Canvas-игр до fullstack-систем с WebSockets и HTTPs.
 
-#### Двумерная 2D пиксельная игра с видом сверху
+## Обзор проектов
 
-![Скриншот-пример](screenshots/cw.png)
+| Проект                      | Описание                                                                                | Стек                                                  | Ссылки                                                                                                 |
+|-----------------------------|-----------------------------------------------------------------------------------------|-------------------------------------------------------|--------------------------------------------------------------------------------------------------------|
+| **2D Dungeon Action**       | Пиксельная 2D-игра с видом сверху, интеллектуальными противниками и способностями       | HTML, CSS, Vanilla JS, Canvas 2D                      | [Live Demo](https://space27.github.io/frontend-Node.js-experience/dungeon/) · [Код](<cw(js-game)>)     |
+| **Tetris**                  | Классический Тетрис с таблицей лидеров, уровнями и звуками                              | HTML, CSS, Vanilla JS, Canvas 2D                      | [Live Demo](https://space27.github.io/frontend-Node.js-experience/tetris/) · [Код](<lab1(js-tetris)>)  |
+| **Stock Exchange Platform** | Fullstack-симулятор биржи акций в реальном времени (бэкенд + админка + кабинет брокера) | NestJS, React, MUI, Vue, Vuetify, Socket.IO, Chart.js | [Server](<lab56(nest-js-stocks)>) · [Admin](<lab5(react-stocks)>) · [Broker](<lab6(vue-stocks)>)       |
+| **Social Network**          | Fullstack-соцсеть с HTTPS-сервером, админ-панелью и лентой новостей в реальном времени  | Express, Pug, Bootstrap, Angular, Material, Socket.IO | [Server & Admin](<lab34(express-bootstrap-social-network)>) · [Client](<lab4(angular-social-network)>) |
+| **Home Library**            | CRUD-приложение «Домашняя библиотека» с учётом выдачи книг                              | Express, Pug, Multer, AJAX                            | [Код](<lab2(express-js-library)>)                                                                      |
 
-Есть интеллектуальные противники, которые идут и стреляют в игрока при приближении.  
-Бонусы:
+---
 
-* здоровье +50
-* мана +50
-* счет +50.
+## 1. 2D Dungeon Action
 
-Способности:
+>
+**[Играть в браузере (Live Demo)](https://space27.github.io/frontend-Node.js-experience/dungeon/)** · [Исходный код](<cw(js-game)>)
 
-* Пробел/ЛКМ - выстрел (25 маны)
-* E - щит (50 маны)
-* Q - самонаводящийся снаряд (100 маны)
+Двумерная пиксельная игра с видом сверху, тайловыми картами (Tiled) и поиском пути у противников.
 
-#### Стек
+<img src="screenshots/cw.png" alt="2D Dungeon Action" width="720" />
 
-* HTML
-* CSS
-* JavaScript
+**Возможности:**
 
-### [Lab1](lab1(js-tetris))
+* Противники преследуют игрока и атакуют при приближении.
+* Бонусы на карте: здоровье (`+50`), мана (`+50`), очки (`+50`).
+* Способности: `Пробел` / `ЛКМ` - выстрел (25 маны), `E` - щит (50 маны), `Q` - самонаводящийся снаряд (100 маны).
+* Таблица рекордов в `localStorage`, звуковые эффекты и фоновая музыка.
 
-#### Игра "Тетрис" на чистом JavaScript
+**Стек:** HTML, CSS, Vanilla JS, Canvas 2D, Tiled Maps.
 
-![Скриншот-пример](screenshots/lab1.png)
+<details>
+<summary>Как запустить локально</summary>
 
-Есть страница ввода имени пользователя, ускорение с набором очков, звуки.
+Поскольку игра использует ES-модули и загрузку JSON-карт, откройте её через любой локальный HTTP-сервер:
 
-#### Стек
+```bash
+npx serve "cw(js-game)"
+```
 
-* HTML
-* CSS
-* JavaScript
+</details>
 
-### [Lab2](lab2(express-js-library))
+---
 
-#### Web-приложение "Домашняя библиотека"
+## 2. Tetris
 
-![Скриншот-пример](screenshots/lab2.png)
+>
+**[Играть в браузере (Live Demo)](https://space27.github.io/frontend-Node.js-experience/tetris/)** · [Исходный код](<lab1(js-tetris)>)
 
-Есть возможность просмотреть список книг, удалить книгу, добавить книгу.  
-Можно открыть карточку книги, где можно взять книгу, вернуть и отредактировать.  
-Все изменения сохраняются на сервере.
+Классическая игра «Тетрис» на чистом JavaScript.
 
-#### Стек
+<img src="screenshots/lab1.png" alt="Tetris" width="720" />
 
-* Express.js
-* Pug
-* AJAX
+**Возможности:**
 
-### [Lab3](lab34(express-bootstrap-social-network))
+* Экран ввода имени игрока и локальная таблица лидеров.
+* Постепенное ускорение падения фигур с ростом уровня и предпросмотр следующей фигуры.
+* Звуковое сопровождение (очистка линий, окончание игры).
 
-#### Администраторский модуль приложения "Социальная сеть"
+**Стек:** HTML, CSS, Vanilla JS, Canvas 2D, Web Audio.
 
-![Скриншот-пример](screenshots/lab3.png)
+<details>
+<summary>Как запустить локально</summary>
 
-Является сервером непосредственно как клиентской частью администраторского модуля, так и серверной частью
-пользовательского модуля.  
-Есть список пользователей. Можно отредактировать пользователя, посмотреть его друзей и новости его друзей.
+```bash
+npx serve "lab1(js-tetris)"
+```
 
-#### Стек
+Откройте `/login.html` в браузере.
 
-* Express.js
-* Pug
-* LESS
-* Bootstrap
-* JQuery
-* GULP
-* Webpack
+</details>
 
-### [Lab4](lab4(angular-social-network))
+---
 
-#### Пользовательский модуль приложения "Социальная сеть"
+## 3. Stock Exchange Platform
 
-![Скриншот-пример](screenshots/lab4.png)
+Fullstack-приложение «Биржа акций» с имитацией торгов и обновлением котировок в реальном времени через WebSockets.
 
-Есть возможность входа в профиль и регистрации. В профиле видны новости пользователя, есть возможность добавить новую
-новость.  
-Можно изменить фотографию профиля, управлять друзьями (удалить/добавить), посмотреть новости друзей, а также войти в
-администраторский модуль при наличии прав.
+```mermaid
+flowchart LR
+    React["Admin Panel · React + MUI (:3000)"] <-->|REST & Socket . IO| Nest["Backend · NestJS (:3030)"]
+    Vue["Broker Client · Vue + Vuetify (:5173)"] <-->|REST & Socket . IO| Nest
+```
 
-#### Стек
+### Модули
 
-* TypeScript
-* Angular
-* Angular Material
-* Socket IO
-* Jest
+* **Серверная часть ([lab56(nest-js-stocks)](<lab56(nest-js-stocks)>)):** NestJS, TypeScript, Socket.IO - модули
+  брокеров, акций и симуляции торгов, хранение состояния в JSON.
+* **Администраторский модуль ([lab5(react-stocks)](<lab5(react-stocks)>)):** React, TypeScript, Vite, Material UI,
+  Chart.js, Socket.IO - управление списком брокеров, выбор торгуемых акций, табличный и графический просмотр истории
+  цен, запуск и остановка торгов.
+* **Пользовательский модуль брокера ([lab6(vue-stocks)](<lab6(vue-stocks)>)):** Vue 3, Vuetify, Vite, Chart.js,
+  Socket.IO, Selenium - авторизация брокера, портфель с расчётом прибыли в реальном времени, покупка/продажа акций,
+  сводная панель по всем брокерам.
 
-### [Lab56](lab56(nest-js-stocks))
+<img src="screenshots/lab5.png" alt="Stock Exchange Admin (React)" width="720" />
 
-#### Серверная часть приложения "Биржа акций"
+<img src="screenshots/lab6.png" alt="Stock Exchange Broker (Vue)" width="720" />
 
-Реализованы модули для брокеров, акций и торгов. Информация хранится в виде JSON. Используются сокеты после обновления
-информации.
+<details>
+<summary>Как запустить локально</summary>
 
-#### Стек
+Запустите сервисы в трёх терминалах (сначала бэкенд):
 
-* TypeScript
-* NestJS
-* Socket IO
+```bash
+# 1. Backend (http://localhost:3030)
+cd "lab56(nest-js-stocks)"
+npm install
+npm run start:dev
 
-### [Lab5](lab5(react-stocks))
+# 2. Admin Panel - React (http://localhost:3000)
+cd "lab5(react-stocks)"
+npm install
+npm run dev
 
-#### Администраторский модуль приложения "Биржа акций"
+# 3. Broker Client - Vue (http://localhost:5173)
+cd "lab6(vue-stocks)"
+npm install
+npm run dev
+```
 
-![Скриншот-пример](screenshots/lab5.png)
+</details>
 
-Есть возможность посмотреть список брокеров, отредактировать их, добавить/удалить.  
-Можно посмотреть список акций, выбрать текущие торгуемые акции, посмотреть историческую сводку о цене акций в табличном
-и графическом виде.  
-Есть возможность запустить торги для имитации торгов на бирже.
+---
 
-#### Стек
+## 4. Social Network
 
-* TypeScript
-* React
-* Material UI
-* Socket IO
-* Chart.js
+Fullstack-приложение «Социальная сеть» с HTTPS-сервером, администраторской панелью и клиентским SPA на Angular.
 
-### [Lab6](lab6(vue-stocks))
+```mermaid
+flowchart LR
+    Angular["User Client · Angular + Material (:4200)"] <-->|HTTPS & Socket . IO| Express["Server & Admin · Express + Pug (:443)"]
+```
 
-#### Пользовательский модуль приложения "Биржа акций"
+### Модули
 
-![Скриншот-пример](screenshots/lab6.png)
+* **Сервер и админ-панель ([lab34(express-bootstrap-social-network)](<lab34(express-bootstrap-social-network)>)):**
+  Express, Pug, LESS, Bootstrap, jQuery, Socket.IO, Gulp, Webpack, Jest - HTTPS API для клиентского приложения, список
+  пользователей, редактирование профилей, просмотр друзей и новостей.
+* **Клиентское приложение ([lab4(angular-social-network)](<lab4(angular-social-network)>)):** Angular, TypeScript,
+  Angular Material, Socket.IO - регистрация и вход, лента новостей с обновлением через сокеты, публикация постов,
+  загрузка аватара, управление друзьями и переход в админ-панель при наличии прав.
 
-Есть возможность авторизации брокера и входа в профиль брокера, где есть сводка о каждой купленной акции: текущая цена,
-количество и прибыль.  
-Также можно купить/продать акции по текущей цене.  
-Есть панель администратора, в которой видна краткая сводка о каждом брокере: список акций и прибыль по ним.
+<img src="screenshots/lab3.png" alt="Social Network Admin (Express)" width="720" />
 
-#### Стек
+<img src="screenshots/lab4.png" alt="Social Network Client (Angular)" width="720" />
 
-* Vue.js
-* Vuetify
-* Selenium
-* Socket IO
-* Chart.js
+<details>
+<summary>Как запустить локально</summary>
+
+```bash
+# 1. Server & Admin Panel (https://localhost:443)
+cd "lab34(express-bootstrap-social-network)"
+npm install
+npm run ssl:gen   # генерирует локальный самоподписанный SSL-сертификат в bin/ssl/
+npm start
+
+# 2. User Client - Angular (http://localhost:4200)
+cd "lab4(angular-social-network)"
+npm install
+npm start
+```
+
+> При первом открытии `https://localhost:443` браузер предупредит о самоподписанном сертификате - подтвердите исключение
+> для `localhost`. Если сертификаты не сгенерированы, сервер запустится в HTTP-режиме на порту `3001`.
+
+</details>
+
+---
+
+## 5. Home Library
+
+> [Исходный код](<lab2(express-js-library)>)
+
+Веб-приложение «Домашняя библиотека» с серверным рендерингом и сохранением изменений на сервере.
+
+<img src="screenshots/lab2.png" alt="Home Library" width="720" />
+
+**Возможности:**
+
+* Просмотр, фильтрация, добавление и удаление книг (включая загрузку обложки).
+* Карточка книги с выдачей читателю, возвратом и редактированием данных через AJAX.
+
+**Стек:** Express, Pug, Multer, AJAX.
+
+<details>
+<summary>Как запустить локально</summary>
+
+```bash
+cd "lab2(express-js-library)"
+npm install
+npm start
+```
+
+Приложение откроется на `http://localhost:3000`.
+
+</details>
