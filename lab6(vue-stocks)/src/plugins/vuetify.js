@@ -11,7 +11,7 @@ import 'vuetify/styles'
 // Composables
 import {createVuetify} from 'vuetify'
 import colors from 'vuetify/util/colors'
-import {VNumberInput} from 'vuetify/labs/VNumberInput'
+import {VNumberInput} from 'vuetify/components'
 
 // https://vuetifyjs.com/en/introduction/why-vuetify/#feature-guides
 export default createVuetify({

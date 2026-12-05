@@ -5,20 +5,26 @@ const app = require('../app');
 const fs = require('fs');
 const path = require('path');
 const debug = require('debug')('lab3-web:server');
+const http = require('http');
 const https = require('https');
 const {Server} = require('socket.io');
 
+const keyPath = path.join(__dirname, 'ssl', 'server.key');
+const certPath = path.join(__dirname, 'ssl', 'server.csr');
+const hasSsl = fs.existsSync(keyPath) && fs.existsSync(certPath);
 
-//ssl keys.
-const privateKey = fs.readFileSync(path.join(__dirname, '/ssl/server.key'), 'utf8');
-const certificate = fs.readFileSync(path.join(__dirname, '/ssl/server.csr'), 'utf8');
-
-//Define HTTPs server port
-const port = 443;
+const port = Number(process.env.PORT) || (hasSsl ? 443 : 3001);
 app.set('port', port);
 
-//Create HTTPs server.
-const server = https.createServer({key: privateKey, cert: certificate}, app);
+let server;
+if (hasSsl) {
+    const privateKey = fs.readFileSync(keyPath, 'utf8');
+    const certificate = fs.readFileSync(certPath, 'utf8');
+    server = https.createServer({key: privateKey, cert: certificate}, app);
+} else {
+    console.warn(`SSL certificates not found in bin/ssl/. Run "npm run ssl:gen" to enable HTTPS (starting HTTP fallback on port ${port}).`);
+    server = http.createServer(app);
+}
 const io = new Server(server, {
     cors: {
         origin: true,

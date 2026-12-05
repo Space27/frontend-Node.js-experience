@@ -17,7 +17,7 @@ export class SocketService {
   }
 
   public onUpdate() {
-    return new Observable(observer => {
+    return new Observable<void>(observer => {
       this.socket.on('update', () => {
         observer.next();
       });
