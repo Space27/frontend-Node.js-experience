@@ -1,9 +1,9 @@
 const createError = require('http-errors');
 const express = require('express');
+const fs = require('fs');
 const path = require('path');
-//const lessMiddleware = require('less-middleware');
 const logger = require('morgan');
-const multipart = require('connect-multiparty');
+const multer = require('multer');
 const cors = require('cors');
 const corsOptions = {
     'credentials': true,
@@ -16,6 +16,18 @@ const indexRouter = require('./routes/index');
 
 const app = express();
 
+const uploadDir = path.join(__dirname, 'public/images/downloaded');
+fs.mkdirSync(uploadDir, {recursive: true});
+
+const storage = multer.diskStorage({
+    destination: (_req, _file, cb) => cb(null, uploadDir),
+    filename: (_req, file, cb) => {
+        const ext = path.extname(file.originalname);
+        cb(null, `${Date.now()}-${Math.round(Math.random() * 1e9)}${ext}`);
+    }
+});
+const upload = multer({storage});
+
 // view engine setup
 app.set('views', path.join(__dirname, 'views'));
 app.set('view engine', 'pug');
@@ -23,9 +35,16 @@ app.set('view engine', 'pug');
 app.use(cors(corsOptions));
 app.use(logger('dev'));
 app.use(express.json());
-app.use(multipart({uploadDir: path.join(__dirname, 'public/images/downloaded')}));
+app.use((req, res, next) => {
+    upload.single('image')(req, res, (err) => {
+        if (err) return next(err);
+        if (req.file) {
+            req.files = {image: req.file};
+        }
+        next();
+    });
+});
 app.use(express.urlencoded({extended: false}));
-//app.use(lessMiddleware(path.join(__dirname, 'public')));
 app.use(express.static(path.join(__dirname, 'public')));
 
 app.use('/', indexRouter);
